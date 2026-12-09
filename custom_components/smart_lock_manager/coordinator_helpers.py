@@ -21,9 +21,7 @@ from typing import Any, Dict
 
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import issue_registry as ir
-from homeassistant.helpers.entity_registry import (
-    async_get as async_get_entity_registry,
-)
+from homeassistant.helpers.entity_registry import async_get as async_get_entity_registry
 
 from .const import DOMAIN, QUICK_SCAN_SLOT_COUNT
 from .dev_mock import is_dev_mock, mock_get_usercode, mock_node_for_entity
