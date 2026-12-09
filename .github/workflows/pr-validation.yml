@@ -12,10 +12,15 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
-    - name: Set up Python
-      uses: actions/setup-python@v4
+    # 3.14, matching validate.yml. This job was pinned to 3.12 and so could
+    # never install requirements.txt, because homeassistant>=2026.8.0 requires
+    # Python >=3.13.2. pip found no installable version and the job died before
+    # it linted anything, on every run since it was written, on main as well as
+    # on every PR. setup-python must be v5 to serve 3.14.
+    - name: Set up Python 3.14
+      uses: actions/setup-python@v5
       with:
-        python-version: '3.12'
+        python-version: '3.14'
 
     - name: Cache dependencies
       uses: actions/cache@v3
