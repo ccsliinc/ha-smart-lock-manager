@@ -29,6 +29,18 @@ from ..models.lock import (
     USER_ID_STATUS_ENABLED,
     SmartLockManagerLock,
 )
+
+# Z-Wave JS integration support. The guarded import lives in ``zwave_compat``
+# (the single place the optional dependency is imported) and is re-exported here
+# so ``_resolve_node`` / ``_read_usercode`` keep reading these as module globals
+# and existing tests can patch them on this module. zwave_compat imports nothing
+# from this package, so sitting at the top costs no import cycle; it used to sit
+# mid-file, which tripped flake8 E402.
+from ..zwave_compat import (  # noqa: F401
+    ZWAVE_JS_AVAILABLE,
+    async_get_node_from_entity_id,
+    get_usercode,
+)
 from .helpers import find_lock
 from .zwave_io import (  # re-exported: external callers import these from here
     _clear_usercode,
@@ -121,17 +133,6 @@ def _verify_slot_write(
     if intended_present:
         return bool(current) and str(current) == str(expected_pin)
     return not current
-
-
-# Z-Wave JS integration support. The guarded import lives in ``zwave_compat``
-# (the single place the optional dependency is imported) and is re-exported here
-# so ``_resolve_node`` / ``_read_usercode`` keep reading these as module globals
-# and existing tests can patch them on this module.
-from ..zwave_compat import (  # noqa: F401
-    ZWAVE_JS_AVAILABLE,
-    async_get_node_from_entity_id,
-    get_usercode,
-)
 
 
 def _resolve_node(hass: HomeAssistant, entity_id: str) -> Any:
